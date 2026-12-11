@@ -1,0 +1,55 @@
+FICHA DE PROPUESTA - PROYECTO EFT POO
+
+
+Integrantes: Isidora Améstica y Javiera Gutierrez
+
+
+Nombre del negocio y descripción: RutaPet es una agencia que coordina traslados de mascotas dentro y fuera del país, tanto por 
+vía aérea como terrestre. Actualmente registran las reservas en planillas y mensajes, lo que genera errores al calcular 
+tarifas, códigos repetidos y confusión con el estado de cada viaje. Necesitan una aplicación de escritorio para registrar los 
+traslados, controlar su avance y calcular el costo de cada servicio de forma automática.
+
+
+
+Elemento principal, datos comunes y tipos (C1):
+- Elemento principal: Traslado.
+- Datos comunes:
+		- Nombre de la mascota (obligatorio)
+		- Especie (Perro, Gato u Otro)
+		- Peso en kilos (entre 1 y 60 kg)
+		- Ciudad de destino (obligatorio)
+
+
+- Tipo 1 	- Traslado Aéreo: Tamaño de jaula (Pequeña, Mediana o Grande)
+		- Horas de vuelo (entre 1 y 24 horas).
+
+
+- Tipo 2 - 	- Traslado Terrestre: distancia en kilómetros (entre 10 y 3.000 km)
+		- Tipo de vehículo (Van climatizada o Camioneta cerrada).
+
+
+
+Valor calculado y regla de cálculo (C2):
+Costo total del traslado (en pesos chilenos):	- Aéreo: base de $55.000, más $7.000 si la jaula es Mediana o $12.500 si es Grande, más $4.000 por cada hora de vuelo.
+						- Terrestre: base de $18.000, más $400 por cada kilómetro recorrido, más $8.000 si requiere Van climatizada.
+
+Comportamiento común (C3):
+Interfaz Despachable con el método para generar el resumen de requisitos de viaje (por ejemplo, verificar canil y documentación
+según la vía), compartido por Traslado Aéreo y Traslado Terrestre.
+
+
+Entidad relacionada y sus datos (C4):
+Cliente (Tutor): RUT, nombre completo y teléfono de 9 dígitos. Un mismo cliente puede tener varios traslados asociados.
+
+
+Identificador único (C5):
+Código de traslado con formato: letras TRS, un guion y cuatro dígitos. Ejemplos válidos: TRS-1024, TRS-0089.
+
+
+Valores del estado, en orden (C6):
+Pendiente de documentos -> Programado -> En tránsito -> Entregado (se registra siempre en el primero).
+
+
+Parámetros para variantes (R2 y R3):
+- Límite por cliente (R2): máximo 3 traslados por cliente.
+- Capacidad máxima por tipo (R3): máximo 5 traslados aéreos y 8 traslados terrestres activos (sin contar los que están en estado Entregado).
