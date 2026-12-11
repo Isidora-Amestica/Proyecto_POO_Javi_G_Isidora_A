@@ -34,8 +34,7 @@ Costo total del traslado (en pesos chilenos):	- Aéreo: base de $55.000, más $7
 						- Terrestre: base de $18.000, más $400 por cada kilómetro recorrido, más $8.000 si requiere Van climatizada.
 
 Comportamiento común (C3):
-Interfaz Despachable con el método para generar el resumen de requisitos de viaje (por ejemplo, verificar canil y documentación
-según la vía), compartido por Traslado Aéreo y Traslado Terrestre.
+Interfaz Despachable con el método para generar el resumen de requisitos de viaje (por ejemplo, verificar canil y documentación según la vía), compartido por Traslado Aéreo y Traslado Terrestre.
 
 
 Entidad relacionada y sus datos (C4):
