@@ -18,8 +18,9 @@ public class TrasladoTerrestre extends Traslado {
     public int calcularCosto() {
         int base = 15000;
         int porKm = distanciaKm * 500;
+        int extraVehiculo = "Van climatizada".equalsIgnoreCase(tipoVehiculo) ? 10000 : 0;
         int extraPeso = getPesoKg() > 20 ? 5000 : 0;
-        return base + porKm + extraPeso;
+        return base + porKm + extraVehiculo + extraPeso;
     }
 
     @Override
